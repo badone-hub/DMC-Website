@@ -19,3 +19,18 @@ nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}nav a{font-size:.9re
 /* DMC logo asset */
 .brand-logo{display:block;width:190px;max-width:42vw;height:auto;flex:0 0 auto}
 @media(max-width:760px){.brand-logo{width:160px}}
+
+/* Expanded DMC portal */
+:root{--navy:#08172b;--blue:#102b50;--blue2:#1762a5;--gold:#d4b15c;--paper:#eef3f9}
+body{background:linear-gradient(180deg,#f5f8fc 0%,#eaf0f7 100%)}
+.site-header{background:rgba(7,20,38,.97);border-bottom:1px solid rgba(255,255,255,.12)}
+.site-header .brand,.site-header nav a{color:#edf5ff}.site-header nav a:hover,.site-header nav a.active{color:#e3c36e}
+.lang-select{background:#102b50;color:white;border-color:#355477}
+.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+.portal-card{overflow:hidden;background:#fff;border:1px solid #d8e2ef;border-radius:18px;box-shadow:0 15px 38px rgba(8,23,43,.10)}
+.portal-card img{display:block;width:100%;height:170px;object-fit:cover;background:#0b1d34}
+.portal-card .inside{padding:20px}.portal-card h3{color:#12365e;margin:0 0 8px}.portal-card p{color:#607187;margin:0 0 14px}
+.hero{background:radial-gradient(circle at 80% 10%,rgba(54,133,205,.35),transparent 28%),linear-gradient(125deg,#07172b,#102e53 58%,#14558a)}
+.subnav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.subnav a{padding:8px 13px;border:1px solid #d3deeb;border-radius:999px;background:#fff;color:#16395e}
+.status-note{padding:14px 16px;border-radius:12px;background:#fff6df;border:1px solid #ecd99e;color:#66501b}
+@media(max-width:920px){.site-header nav{background:#08172b;padding:14px;border-radius:12px}.site-header nav.open{display:flex;flex-direction:column;align-items:flex-start}}

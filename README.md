@@ -1,27 +1,31 @@
-# DMC for You — site template (final package)
+# DMC for You — updated website package
 
-## Package structure
-- 8 main pages: Home, About, Projects, Training, Publications, My Blog, AI & BI Churn, Contact.
-- 6 individual training pages under `courses/`.
-- Shared responsive stylesheet: `assets/css/style.css`.
-- Shared site and language scripts: `assets/js/site.js`, `assets/js/i18n.js`.
-- Language dictionary: `assets/js/translations.json`.
-- DMC brand and project SVG artwork: `assets/images/`.
+## Identity
+DMC means Digital Markup Come for you (technology company). Digital Music Come and Black-White are separate cultural/music entities shown under Hobbies and are not subsidiaries of the technology company.
 
-## Languages
-English is the default. The selector includes French, Russian, Simplified Chinese, Arabic (right-to-left), Spanish, Italian and German. English and French have the broadest page coverage. The other language entries are partial and require native-speaker review before being advertised as fully translated.
+## Added structure
+- Projects hub, Editorial Engine information page, Hobbies page, Movies page (Stars' s War mystic), Member Access information page.
+- Navigation expanded across pages; original CSS and logo retained and refined.
+- Original SVG visual cards created for the main areas.
+- Public links to the deployed IA & BI Churn platform and its Power BI page.
 
-## Before public launch — required configuration
-1. Replace the sample publication entries/links in `ebooks.html` with the verified DMC titles and Amazon KDP / EasyTools URLs.
-2. Set a real, verified DMC contact email in `assets/js/site.js`. The form uses the visitor's email client (`mailto:`); it is not a server-side form and does not store submissions.
-3. Replace or approve the sample blog content and course descriptions.
-4. Add the official DMC logo if the supplied SVG concept is not the approved corporate logo. The included logo is a clean provisional vector mark, not a claim to reproduce an unavailable official source file.
-5. The AI & BI Churn page is a public presentation page, not a live login or working prediction endpoint. Do not publish a platform access link until hosting, TLS, authentication, API and database access have been deployed and tested.
+## Important functionality status
+This remains a static website package. Member registration/sign-in is NOT active and this package does not collect passwords. Real secure membership requires server-side authentication, a database, HTTPS, email verification and protected application endpoints. The Member Access page states this limitation.
 
-## Local preview
-Open `index.html` in a modern browser. For best results, serve the folder through a local static HTTP server because browser security policies may restrict loading the translation JSON from `file://` URLs.
+## URLs to configure before publication
+- Verified DMC contact email and contact form handling.
+- Actual Amazon KDP / other store URLs for each Collection 1 Tome.
+- Public URL for the reproducible editorial engine (when deployed).
+- Approved official corporate logo if the supplied provisional logo is not final.
+- Blog articles, publication metadata and final book cover artwork.
 
-A simple Python preview (if Python is installed): run `python -m http.server 8080` from this folder, then open `http://localhost:8080`.
+## Language
+English is the default. The selector offers the existing language choices; existing translation coverage is partial and must not be advertised as complete automatic translation.
 
-## Deployment
-This is a static front-end template. It does not include a backend, authentication service, database, Docker configuration, or cloud hosting configuration. Choose a host that permits the intended commercial use and configure the domain and HTTPS there.
+## Hosting
+The package can be deployed as a static site (e.g. GitHub Pages). PHP files will not execute on static hosting. To activate secure membership, select a compatible PHP/backend or authentication host and connect it to protected applications.
+
+
+### Expanded modules
+
+This version includes the Music hub (Digital Music Come and Black-White kept independent), streaming platform links including Spotify, the Global Partners & Business Network, DMC Video Studio, and an expanded Stars' s War mystic project page. See `SITE_CONFIGURATION.md` for required deployment and backend work.
