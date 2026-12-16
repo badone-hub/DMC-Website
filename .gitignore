@@ -1,0 +1,20 @@
+# Secrets et variables locales
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sauvegardes
+DMC_BACKUP_*/
+*.bak
+
+# Fichiers locaux sensibles
+*.logDMC_BACKEND_AUDIT.txt
+DMC_INTEGRATION_REVIEW.txt
+activate_assistant.py
+__pycache__/

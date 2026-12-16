@@ -1,31 +1,31 @@
-# DMC for You — updated website package
+# DMC for You — portail web amélioré
 
-## Identity
-DMC means Digital Markup Come for you (technology company). Digital Music Come and Black-White are separate cultural/music entities shown under Hobbies and are not subsidiaries of the technology company.
+## Identité
+DMC signifie Digital Markup Come for you (entreprise informatique). Digital Music Come et Black-White restent deux entités musicales indépendantes, présentées dans Hobbies.
 
-## Added structure
-- Projects hub, Editorial Engine information page, Hobbies page, Movies page (Stars' s War mystic), Member Access information page.
-- Navigation expanded across pages; original CSS and logo retained and refined.
-- Original SVG visual cards created for the main areas.
-- Public links to the deployed IA & BI Churn platform and its Power BI page.
+## Front-end
+- Site multi-pages responsive, anglais par défaut.
+- Traductions intégrées en local pour que le sélecteur de langue fonctionne également lors d'une ouverture hors connexion (`file://`).
+- Logo officiel utilisé : `assets/images/logo_dmc.png`.
+- Navigation mobile, effets hover, info-bulles et cartes-images cliquables.
+- Assistant virtuel flottant ; la synthèse vocale ne démarre qu'après un clic du visiteur.
+- Emplacements configurables pour vidéos, clips, jingles et voix.
+- Pages Projects, AI Platform, Publications, Workshops, Hobbies, Movies, Video Studio, Member Access et Contact.
 
-## Important functionality status
-This remains a static website package. Member registration/sign-in is NOT active and this package does not collect passwords. Real secure membership requires server-side authentication, a database, HTTPS, email verification and protected application endpoints. The Member Access page states this limitation.
+## Projets et publications
+- Lien de la plateforme IA & BI Churn conservé : https://ia-bi-churn.onrender.com
+- Lien Power BI conservé depuis le ZIP initial : https://ia-bi-churn.onrender.com/powerbi
+- Trois fiches Collection 1 sont préparées avec espaces de couverture et de liens commerciaux.
+- Les véritables couvertures et les liens de vente ne figuraient pas dans le ZIP reçu : ils restent à renseigner dans `assets/js/config.js`.
 
-## URLs to configure before publication
-- Verified DMC contact email and contact form handling.
-- Actual Amazon KDP / other store URLs for each Collection 1 Tome.
-- Public URL for the reproducible editorial engine (when deployed).
-- Approved official corporate logo if the supplied provisional logo is not final.
-- Blog articles, publication metadata and final book cover artwork.
+## Backend
+`backend/` contient l'API FastAPI de demande de compte, connexion, validation manuelle des membres et administration. Voir `SECURITY_AND_DEPLOYMENT.md`.
 
-## Language
-English is the default. The selector offers the existing language choices; existing translation coverage is partial and must not be advertised as complete automatic translation.
+Important : le backend n'est pas encore déployé. Le site statique ne peut pas à lui seul protéger les routes d'une application Render indépendante. L'intégration de validation de jeton dans IA & BI Churn est fournie, mais doit être appliquée et redéployée sur ce service avant d'annoncer les simulations comme réservées aux membres.
 
-## Hosting
-The package can be deployed as a static site (e.g. GitHub Pages). PHP files will not execute on static hosting. To activate secure membership, select a compatible PHP/backend or authentication host and connect it to protected applications.
+## Configuration
+Modifier `assets/js/config.js` pour connecter l'URL réelle de l'API DMC, les couvertures, les liens de vente et les médias. Ne jamais mettre de secrets dans ce fichier public.
 
 
-### Expanded modules
-
-This version includes the Music hub (Digital Music Come and Black-White kept independent), streaming platform links including Spotify, the Global Partners & Business Network, DMC Video Studio, and an expanded Stars' s War mystic project page. See `SITE_CONFIGURATION.md` for required deployment and backend work.
+### Conversational DMC AI
+A site-wide DMC AI chat interface is included. Its backend endpoint uses a Markdown knowledge base (`backend/knowledge/`) and an OpenAI-compatible chat-completions API configured through server environment variables. It requires `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, a deployed backend, and `apiBaseUrl` configured in `assets/js/config.js` before live answers are available. No provider secret belongs in frontend code.

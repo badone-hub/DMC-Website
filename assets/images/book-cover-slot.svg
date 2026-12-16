@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#102747"/><stop offset="1" stop-color="#24649a"/></linearGradient></defs>
+<rect width="420" height="560" rx="22" fill="#e9eff6"/><rect x="24" y="24" width="372" height="512" rx="16" fill="url(#g)"/>
+<rect x="46" y="46" width="328" height="468" rx="10" fill="none" stroke="#d4b15c" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="210" cy="205" r="62" fill="none" stroke="#d4b15c" stroke-width="4"/><path d="M145 205h130M210 140v130" stroke="#d4b15c" stroke-width="3"/>
+<text x="210" y="330" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">OFFICIAL COVER</text>
+<text x="210" y="365" fill="#e9d28e" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">TO BE ADDED</text>
+<text x="210" y="445" fill="#dce7f5" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">DMC COLLECTIONS</text>
+</svg>

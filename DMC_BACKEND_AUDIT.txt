@@ -1,0 +1,87 @@
+DMC - AUDIT LOCAL DU BACKEND
+Depot : C:\Users\ACER\Documents\IA_BI_COLLECTION\backup\DMC_website_improved
+
+===== 1. SYNTAXE PYTHON =====
+OK : fichiers Python compilables.
+
+===== 2. DEPENDANCES =====
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+SQLAlchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+pwdlib[argon2]>=0.2,<1
+PyJWT>=2.9,<3
+email-validator>=2.2,<3
+slowapi>=0.1.9,<1
+python-multipart>=0.0.9,<1
+httpx>=0.27,<1
+
+===== 3. VARIABLES D'ENVIRONNEMENT EXEMPLE =====
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE
+JWT_SECRET_KEY=REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
+JWT_TTL_MINUTES=30
+CORS_ORIGINS=https://YOUR-DMC-SITE.example
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=REPLACE_WITH_A_STRONG_UNIQUE_PASSWORD
+
+# Conversational AI provider (keep the key server-side; never put it in frontend files)
+AI_API_KEY=
+AI_BASE_URL=https://api.openai.com/v1
+AI_MODEL=gpt-4o-mini
+
+===== 4. ROUTES ET CONFIGURATION IA =====
+9:from fastapi import Depends, FastAPI, HTTPException, Request, status
+10:from fastapi.middleware.cors import CORSMiddleware
+11:from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+12:from pydantic import BaseModel, EmailStr, Field, field_validator
+21:JWT_SECRET = os.getenv("JWT_SECRET_KEY", "")
+26:JWT_TTL_MINUTES = int(os.getenv("JWT_TTL_MINUTES", "30"))
+29:database_url = os.getenv("DATABASE_URL", "")
+30:if not database_url:
+31:    raise RuntimeError("DATABASE_URL is required. Use PostgreSQL for hosted deployment.")
+32:if database_url.startswith("postgres://"):
+33:    database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+34:elif database_url.startswith("postgresql://"):
+35:    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+37:engine = create_engine(database_url, pool_pre_ping=True, pool_recycle=300)
+57:class RegisterInput(BaseModel):
+79:class AssistantInput(BaseModel):
+90:class LoginInput(BaseModel):
+95:class MemberOut(BaseModel):
+104:app = FastAPI(title=APP_NAME, version="1.0.0", docs_url=None, redoc_url=None, openapi_url=None)
+109:allowed_origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",") if x.strip()]
+111:    CORSMiddleware,
+187:    admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
+188:    admin_password = os.getenv("ADMIN_PASSWORD", "")
+208:@app.get("/api/health")
+214:AI_API_KEY = os.getenv("AI_API_KEY", "").strip()
+215:AI_BASE_URL = os.getenv("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+216:AI_MODEL = os.getenv("AI_MODEL", "gpt-4o-mini").strip()
+232:@app.post("/api/assistant/chat")
+234:async def assistant_chat(request: Request, payload: AssistantInput):
+235:    if not AI_API_KEY:
+239:        "You are the official DMC for You conversational assistant. "
+253:        if role in {"user", "assistant"} and isinstance(content, str):
+259:                f"{AI_BASE_URL}/chat/completions",
+260:                headers={"Authorization": f"Bearer {AI_API_KEY}", "Content-Type": "application/json"},
+261:                json={"model": AI_MODEL, "messages": messages, "temperature": 0.3, "max_tokens": 650},
+267:            raise ValueError("Empty assistant response")
+268:        return {"answer": answer, "assistant": "DMC AI", "knowledge_used": bool(knowledge)}
+270:        raise HTTPException(status_code=502, detail="The DMC assistant is temporarily unavailable. Please try again shortly.")
+273:@app.post("/api/auth/register", status_code=202)
+294:@app.post("/api/auth/login")
+313:@app.get("/api/auth/me")
+318:@app.get("/api/admin/users")
+326:@app.post("/api/admin/users/{member_id}/approve")
+336:@app.post("/api/admin/users/{member_id}/reject")
+
+===== 5. INTEGRATION DE L'ASSISTANT DANS LES PAGES HTML =====
+
+===== 6. SCRIPTS FRONTEND DISPONIBLES =====
+catalog.js
+config.js
+i18n.js
+portal.js
+site.js
+translations.js
+translations.json
