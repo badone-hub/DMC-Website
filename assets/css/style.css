@@ -101,3 +101,4 @@ body{background:linear-gradient(180deg,#f5f8fc 0%,#eaf0f7 100%)}
 .assistant-compose button:disabled{opacity:.55;cursor:wait}
 .assistant-disclaimer{font-size:.72rem;color:#64748b;padding:0 14px 12px;margin:0}
 @media(max-width:600px){.assistant-panel{max-height:calc(100vh - 94px)}.assistant-transcript{max-height:42vh}}
+.hero .btn + .btn { margin-left: 16px; }
